@@ -296,7 +296,7 @@ const searchByTitle = (Title) => {
   Scrivi una funzione chiamata "searchAndDivide" che riceve una stringa come parametro e ritorna un oggetto contenente due array: "match" e "unmatch".
   "match" deve includere tutti i film dell'array "movies" fornito che contengono la stringa fornita all'interno del proprio titolo, mentre "unmatch" deve includere tutti i rimanenti.
 */
-function searchAndDivide(str) {
+const searchAndDivide = (str) => {
   let obj = {
     match: [],
     unmatch: [],
@@ -307,42 +307,71 @@ function searchAndDivide(str) {
     } else obj.unmatch.push(element);
   });
   return obj;
-}
-console.log(searchAndDivide("Lord"));
+};
 /* ESERCIZIO 19
   Scrivi una funzione chiamata "removeIndex" che riceve un numero come parametro e ritorna l'array "movies" fornito privo dell'elemento nella posizione ricevuta come parametro.
 */
-
+const removeIndex = (num) => {
+  delete movies[num];
+  return movies;
+};
 // DOM (nota: gli elementi che selezionerai non si trovano realmente nella pagina)
 
 /* ESERCIZIO 20
   Scrivi una funzione per selezionare l'elemento dotato di id "container" all'interno della pagina.
 */
-
+function getId() {
+  return document.getElementById("container");
+}
 /* ESERCIZIO 21
   Scrivi una funzione per selezionare ogni tag <td> all'interno della pagina.
 */
-
+function getTd() {
+  return document.getElementsByTagName("td");
+}
 /* ESERCIZIO 22
   Scrivi una funzione che, tramite un ciclo, stampa in console il testo contenuto in ogni tag <td> all'interno della pagina.
 */
-
+function tdContest() {
+  const allTd = getTd();
+  for (let i = 0; i < allTd.length; i++) {
+    console.log(allTd[i].innerText);
+  }
+}
 /* ESERCIZIO 23
   Scrivi una funzione per aggiungere un background di colore rosso a ogni link all'interno della pagina.
 */
-
+function addStyle() {
+  const links = document.querySelectorAll("a");
+  for (let i = 0; i < links.length; i++) {
+    links[i].style.backgroundColor = "red";
+  }
+}
 /* ESERCIZIO 24
   Scrivi una funzione per aggiungere un nuovo elemento alla lista non ordinata con id "myList".
 */
-
+function addLi() {
+  const myList = document.getElementsById("myList");
+  const newElement = document.createElement("li");
+  newElement.textContent("Epicode");
+  myList.appendChild(newElement);
+}
 /* ESERCIZIO 25
   Scrivi una funzione per svuotare la lista non ordinata con id "myList".
 */
-
+function deleteList() {
+  const myList = document.getElementsById("myList");
+  while (myList.firstChild) {
+    myList.removeChild(myList.firstChild);
+  }
+}
 /* ESERCIZIO 26
   Scrivi una funzione per aggiungere ad ogni tag <tr> la classe CSS "test"
 */
-
+function add() {
+  const tr = document.querySelectorAll("tr");
+  tr.forEach((tr) => tr.classList.add("test"));
+}
 // [EXTRA] JS Avanzato
 
 /* ESERCIZIO 27
@@ -372,5 +401,12 @@ console.log(searchAndDivide("Lord"));
 /* ESERCIZIO 29
   Crea una funzione chiamata "isItPrime" che riceve un numero come parametro e ritorna true se il numero fornito è un numero primo.
 */
-
-/* Questo array viene usato per gli esercizi. Non modificarlo. */
+const isItPrime = (num) => {
+  let index = num - 1;
+  do {
+    let module = num % index;
+    if (module === 0) {
+      return false;
+    } else index--;
+  } while (true);
+};
